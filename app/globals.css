@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf6f0;
+  --foreground: #261610;
+  --sand-light: #f4eae0;
+  --sand-mid: #e6d4c3;
+  --terracotta: #b85038;
+  --terracotta-dark: #8e3824;
+  --rose-sandstone: #c96f55;
+  --desert-gold: #d49a58;
+  --canyon-brown: #23140f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@keyframes equalizerBar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: equalizerBar 0.9s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: equalizerBar 0.7s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: equalizerBar 1.05s ease-in-out 0.3s infinite;
+}
+.animate-eq-4 {
+  animation: equalizerBar 0.8s ease-in-out 0.45s infinite;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-zoom {
+  animation: slowZoom 22s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .animate-hero-zoom {
+    animation: none;
+  }
 }
