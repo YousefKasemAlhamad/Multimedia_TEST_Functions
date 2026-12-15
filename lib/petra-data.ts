@@ -9,9 +9,6 @@ export interface GalleryPhoto {
   height: number;
 }
 
-export const PETRA_HERO_IMAGE =
-  "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/images%20ppp.jpg";
-
 export const PETRA_YOUTUBE_EMBED_URL =
   "https://www.youtube.com/embed/SZ5JjLdzQ1o";
 
